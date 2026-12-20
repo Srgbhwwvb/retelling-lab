@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебный пример — сверка пересказов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#152f39;font:16px/1.48 Arial,sans-serif}
+main{max-width:1220px;margin:auto;padding:28px}h1{font:normal 36px/1.1 Georgia;margin:12px 0}
+h2{font-size:19px;margin:12px 0}p{margin:10px 0}.eyebrow,small{font-size:12px;color:#49636c}.eyebrow{letter-spacing:1.6px;font-weight:bold}
+header,.row,.summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.summary{background:#123a42;color:white;padding:16px 21px;margin:20px 0;border-radius:12px}
+.summary b{display:block;font:normal 30px Georgia}.summary small{color:#c3dfda}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}section{background:white;border:1px solid #dfe5df;border-radius:12px;padding:17px}
+aside{align-self:start;position:sticky;top:10px}button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #c1d0cd;border-radius:6px;padding:6px 10px}
+button:hover,button:focus{border-color:#136556;box-shadow:0 0 0 1px #136556}button.active{background:#166a61;color:white}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:center;padding:4px 2px;border-bottom:1px solid #e8ede8}
+th:first-child,td:first-child{text-align:left}td button{padding:1px 9px;width:100%;font-weight:bold;border:0;background:#eef0ef;color:#536969}
+td button.on{background:#c9e8dc;color:#104b43}td button.edit{outline:2px solid #c87243}
+tr.scene th{font-size:12px;color:#11675c;background:#eef5f1;padding:5px}tr.change td:first-child{box-shadow:inset 3px 0 #c87243;padding-left:9px}
+#text{font:17px/1.55 Georgia;max-height:42vh;overflow:auto}#cue{padding:10px;background:#f8f2e7;border-radius:6px;font-size:14px}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}.muted{color:#50686f;font-size:14px}#flow{font-size:14px}
+@media(max-width:840px){main{padding:12px}.grid{display:flex;flex-direction:column}aside{position:static;width:100%}section{padding:12px}h1{font-size:29px}th,td{font-size:12px}}
+</style>
+<main><header><div><div class="eyebrow">ПЕРЕСКАЗЫ  /  ЛОКАЛЬНАЯ СВЕРКА</div><h1>Учебный пример</h1></div><select id="who" aria-label="Цепочка"></select></header>
+<p>Сверьте отмеченные полосой детали во всех четырёх текстах. Затем проверьте первый пересказ. Нажатие на ячейку меняет отметку и пересчитывает результат.</p>
+<div class="summary" id="stats"></div>
+<div class="grid"><section><div class="row"><h2>Детали оригинала</h2><label><input id="filter" type="checkbox"> Только изменения</label></div>
+<table id="matrix"></table><p class="muted">«+» означает, что деталь найдена. Рамка выделяет вашу правку. Полоса и фильтр опираются на исходную оценку программы.</p>
+<div class="row"><button id="reset">Сбросить правки цепочки</button><button id="export" class="active">Сохранить JSON</button></div></section>
+<aside><section><div id="tabs"></div><p id="text"></p><div id="cue"></div><h2>Переходы между пересказами</h2><div id="flow"></div></section>
+<p class="muted">Индекс потери равен покрытию сразу после чтения минус среднее трёх следующих покрытий. Положительное значение означает уменьшение. Измеряется содержание рассказа, клинические выводы по нему делать нельзя.</p>
+<small>Работает без сети. Сохраните изменения перед закрытием. В выгрузке только отметки и вычисленные показатели.</small></aside></div></main>
+<script>
+const data={"names": ["Обычай", "Взросление", "Африка", "Племя", "Лес", "Ночь", "Закрытые глаза", "Тёмная повязка", "Звери", "Страх", "Голод зверей", "Одиночество", "Звуки", "Острый слух", "Шаги", "Копьё", "Рассвет", "Снял повязку", "Потепление", "Солнце", "Отец рядом", "Охранял", "Отец сидел", "Поваленное дерево"], "scenes": ["Обряд", "Испытание", "Опасность", "Звуки", "Утро", "Развязка"], "times": ["сразу", "40 мин", "4 ч", "48 ч"], "records": [{"texts": ["В африканском племени был обычай. Чтобы стать мужчиной, мальчик должен провести ночь в джунглях. Отец закрыл ему глаза чёрной повязкой. Юноша боялся зверей. Он слышал шаги и держал копьё. Утром снял повязку. Рядом сидел отец и охранял его.", "В Африке по традиции мальчику нужно было провести ночь в лесу с завязанными глазами, чтобы стать мужчиной. Вокруг были звери. На рассвете он снял повязку и увидел отца. Отец его охранял.", "В африканском племени был обряд. Мальчику завязали глаза и оставили одного на ночь в лесу. Он боялся зверей и слышал шорохи. Утром снял повязку. Рядом сидел отец и охранял его.", "Мальчик хотел стать мужчиной. По обычаю он провёл ночь в лесу с повязкой на глазах. Он боялся зверей. Стало тепло, наступило утро. Он снял повязку, рядом сидел отец."], "bits": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0], [1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0], [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0], [1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0]], "evidence": [["в африканском племени был обычай чтобы стать мужчиной мальчик должен", "племени был обычай чтобы стать мужчиной мальчик должен провести ночь в", "в африканском племени был обычай чтобы стать", "в африканском племени был обычай чтобы стать мужчиной", "мальчик должен провести ночь в джунглях отец закрыл ему глаза черной", "стать мужчиной мальчик должен провести ночь в джунглях отец закрыл ему", "отец закрыл ему глаза черной повязкой юноша боялся зверей он слышал", "джунглях отец закрыл ему глаза черной повязкой юноша боялся зверей он", "глаза черной повязкой юноша боялся зверей он слышал шаги и держал", "ему глаза черной повязкой юноша боялся зверей он слышал шаги и", "", "", "повязкой юноша боялся зверей он слышал шаги и держал копье утром", "", "юноша боялся зверей он слышал шаги и держал копье утром снял", "он слышал шаги и держал копье утром снял повязку рядом сидел", "слышал шаги и держал копье утром снял повязку рядом сидел отец", "шаги и держал копье утром снял повязку рядом сидел отец и", "", "", "утром снял повязку рядом сидел отец и охранял его", "повязку рядом сидел отец и охранял его", "копье утром снял повязку рядом сидел отец и охранял его", ""], ["в африке по традиции мальчику нужно было провести ночь", "с завязанными глазами чтобы стать мужчиной вокруг были звери на рассвете", "в африке по традиции мальчику нужно было", "", "нужно было провести ночь в лесу с завязанными глазами чтобы стать", "традиции мальчику нужно было провести ночь в лесу с завязанными глазами", "звери на рассвете он снял повязку и увидел отца отец его", "", "чтобы стать мужчиной вокруг были звери на рассвете он снял повязку", "", "", "", "", "", "", "", "мужчиной вокруг были звери на рассвете он снял повязку и увидел", "были звери на рассвете он снял повязку и увидел отца отец", "", "", "он снял повязку и увидел отца отец его охранял", "и увидел отца отец его охранял", "", ""], ["в африканском племени был обряд мальчику завязали глаза и оставили", "", "в африканском племени был обряд мальчику завязали", "в африканском племени был обряд мальчику завязали глаза", "оставили одного на ночь в лесу он боялся зверей и слышал", "глаза и оставили одного на ночь в лесу он боялся зверей", "и слышал шорохи утром снял повязку рядом сидел отец и охранял", "", "ночь в лесу он боялся зверей и слышал шорохи утром снял", "на ночь в лесу он боялся зверей и слышал шорохи утром", "", "мальчику завязали глаза и оставили одного на ночь в лесу он", "лесу он боялся зверей и слышал шорохи утром снял повязку рядом", "", "", "", "боялся зверей и слышал шорохи утром снял повязку рядом сидел отец", "зверей и слышал шорохи утром снял повязку рядом сидел отец и", "", "", "утром снял повязку рядом сидел отец и охранял его", "повязку рядом сидел отец и охранял его", "шорохи утром снял повязку рядом сидел отец и охранял его", ""], ["мальчик хотел стать мужчиной по обычаю он провел ночь в лесу", "мальчик хотел стать мужчиной по обычаю он провел ночь", "", "", "обычаю он провел ночь в лесу с повязкой на глазах он", "мужчиной по обычаю он провел ночь в лесу с повязкой на", "провел ночь в лесу с повязкой на глазах он боялся зверей", "", "повязкой на глазах он боялся зверей стало тепло наступило утро он", "с повязкой на глазах он боялся зверей стало тепло наступило утро", "", "", "", "", "", "", "боялся зверей стало тепло наступило утро он снял повязку рядом сидел", "стало тепло наступило утро он снял повязку рядом сидел отец", "глазах он боялся зверей стало тепло наступило утро он снял повязку", "", "он снял повязку рядом сидел отец", "", "утро он снял повязку рядом сидел отец", ""]]}]};
+const el=id=>document.getElementById(id),copy=a=>a.map(v=>v.slice()),all=data.records.map(r=>copy(r.bits));
+let idx=0,t=0,h=-1;
+const fmt=v=>v.toFixed(2).replace('.',',').replace('-','−');
+function score(b){
+ const count=b.map(r=>r.reduce((a,v)=>a+v,0)),cov=count.map(v=>v*100/24);
+ const scenes=b.map(r=>[r[0]*r[1],r[4]*r[5]*r[6],r[8]*r[9],r[12]*Math.max(r[13],r[14]),r[16]*r[17],r[20]*r[21]]);
+ return {bits:b,count,coverage:cov,loss:(3*count[0]-count[1]-count[2]-count[3])*100/72,scenes}
+}
+function draw(){
+ const r=data.records[idx],b=all[idx],s=score(b);
+ el('stats').innerHTML=data.times.map((a,i)=>'<div><small>'+a+' / '+s.scenes[i].reduce((x,y)=>x+y,0)+' из 6 сцен</small><b>'+s.count[i]+' из 24</b>'+fmt(s.coverage[i])+' %</div>').join('')+'<div><small>Потеря, п. п.</small><b>'+fmt(s.loss)+'</b>До сверки '+fmt(score(r.bits).loss)+'</div>';
+ let html='<tr><th>Признак</th>'+data.times.map(a=>'<th>'+a+'</th>').join('')+'</tr>';
+ for(let g=0;g<6;g++){
+ let body='';
+ for(let j=g*4;j<g*4+4;j++){
+ const changed=r.bits.some(a=>a[j]!==r.bits[0][j]);if(el('filter').checked&&!changed)continue;
+ body+='<tr class="'+(changed?'change':'')+'"><td>'+data.names[j]+'</td>'+b.map((a,i)=>'<td><button aria-pressed="'+!!a[j]+'" aria-label="'+data.names[j]+', '+data.times[i]+'" class="'+(a[j]?'on ':'')+(a[j]!==r.bits[i][j]?'edit':'')+'" data-cell="'+i+','+j+'">'+(a[j]?'+':'−')+'</button></td>').join('')+'</tr>'
+ }
+ if(body)html+='<tr class="scene"><th colspan="5">'+data.scenes[g]+'</th></tr>'+body}
+ el('matrix').innerHTML=html;el('tabs').innerHTML=data.times.map((v,i)=>'<button data-t="'+i+'" class="'+(i===t?'active':'')+'">'+v+'</button>').join('');
+ el('text').textContent=r.texts[t];el('cue').textContent=h<0?'Наведите на ячейку, чтобы увидеть фрагмент, который нашла программа.':data.names[h]+' — '+(r.evidence[t][h]||'автоматического совпадения нет');
+ el('flow').innerHTML=b.slice(1).map((a,i)=>{const names=d=>data.names.filter((_,j)=>a[j]-b[i][j]===d).join(', ')||'нет';return '<p><b>'+data.times[i]+' → '+data.times[i+1]+'</b><br>Выбыли — '+names(-1)+'<br>Появились — '+names(1)+'</p>'}).join('')
+}
+el('who').innerHTML=all.map((a,i)=>'<option value="'+i+'">Цепочка '+(i+1)+' из '+all.length+'</option>').join('');
+el('who').onchange=e=>{idx=+e.target.value;t=0;h=-1;draw()};el('filter').onchange=draw;
+el('matrix').onmouseover=e=>{if(e.target.dataset.cell){const [i,j]=e.target.dataset.cell.split(',').map(Number);el('cue').textContent=data.times[i]+' / '+data.names[j]+' — '+(data.records[idx].evidence[i][j]||'автоматического совпадения нет')}};
+el('matrix').onclick=e=>{if(!e.target.dataset.cell)return;[t,h]=e.target.dataset.cell.split(',').map(Number);all[idx][t][h]^=1;draw()};
+el('tabs').onclick=e=>{if(e.target.dataset.t!==undefined){t=+e.target.dataset.t;h=-1;draw()}};
+el('reset').onclick=()=>{all[idx]=copy(data.records[idx].bits);draw()};
+el('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all.map(score),null,2)],{type:'application/json'}));a.download='reviewed.json';a.click();URL.revokeObjectURL(a.href)};draw();
+</script></html>

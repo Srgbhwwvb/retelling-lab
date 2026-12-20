@@ -1,0 +1,8 @@
+.venv/
+.models/
+private/
+__pycache__/
+*.pyc
+*.docx
+*.zip
+.DS_Store
