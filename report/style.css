@@ -60,3 +60,12 @@ footer { position: absolute; bottom: 10mm; left: 0; right: 0; font-size: 11pt; t
   pre, code { overflow-wrap: anywhere }
   .api td:nth-child(2) { white-space: normal }
 }
+figure { margin: 11pt 0 9pt; break-inside: avoid }
+figure svg { display: block; width: 100%; height: auto }
+figcaption { font-size: 11.4pt; text-align: center; line-height: 1.25; margin-top: 5pt; font-style: italic }
+.storage td:nth-child(2) { white-space: nowrap; padding-right: 9pt }
+td strong { font-weight: bold }
+@media screen and (max-width: 600px) {
+  figure { overflow-x: auto }
+  figure svg { min-width: 540px }
+}

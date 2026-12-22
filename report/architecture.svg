@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 596" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Компоненты локального приложения</title>
+  <desc id="arch-desc">Браузер обменивается запросами и ответами с сервером FastAPI. В одном процессе работают программный интерфейс, модуль анализа и модуль доступа к данным. При оценке связности модуль анализа загружает модель E5 с диска. Данные хранятся в SQLite.</desc>
+  <defs>
+    <marker id="arch-tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 5L0 10Z" fill="#171717"/>
+    </marker>
+  </defs>
+  <g stroke="#191919" fill="white" stroke-width="1.7">
+    <rect x="208" y="6" width="564" height="82"/>
+    <rect x="8" y="160" width="964" height="291" stroke-dasharray="9 6" stroke-width="1.4"/>
+    <rect x="208" y="192" width="564" height="82"/>
+    <rect x="36" y="336" width="434" height="88"/>
+    <rect x="510" y="336" width="434" height="88"/>
+    <rect x="36" y="501" width="434" height="88"/>
+    <rect x="510" y="501" width="434" height="88"/>
+  </g>
+  <g fill="none" stroke="#171717" stroke-width="1.8" marker-start="url(#arch-tip)" marker-end="url(#arch-tip)">
+    <path d="M490 90V190"/>
+    <path d="M371 276V305H253V334"/>
+    <path d="M609 276V305H727V334"/>
+    <path d="M727 426V499"/>
+  </g>
+  <path d="M253 499V426" fill="none" stroke="#171717" stroke-width="1.8" marker-end="url(#arch-tip)"/>
+  <rect x="22" y="142" width="270" height="36" fill="white"/>
+  <g font-family="'Times New Roman', 'Liberation Serif', serif" text-anchor="middle" fill="#111">
+    <g font-size="26" font-weight="bold">
+      <text x="490" y="39">Браузер специалиста</text>
+      <text x="490" y="225">Сервер FastAPI</text>
+      <text x="253" y="371">Модуль анализа</text>
+      <text x="727" y="371">Доступ к данным</text>
+      <text x="253" y="536">Локальная модель E5</text>
+      <text x="727" y="536">База данных SQLite</text>
+    </g>
+    <g font-size="23">
+      <text x="490" y="69">Ввод текстов и проверка разметки</text>
+      <text x="507" y="130" text-anchor="start">HTTP, JSON</text>
+      <text x="157" y="168" font-style="italic">Один процесс Python</text>
+      <text x="490" y="255">Проверка запросов и управление серией</text>
+      <text x="253" y="403">Правила и расчёт показателей</text>
+      <text x="727" y="403">Чтение, запись и контроль версий</text>
+      <text x="253" y="568">Только для оценки связности</text>
+      <text x="727" y="568">Тексты, оценки, правки и отчёты</text>
+    </g>
+  </g>
+</svg>
