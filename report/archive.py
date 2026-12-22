@@ -4,6 +4,24 @@ import zipfile
 root = Path(__file__).resolve().parents[1]
 paths = [
     ".gitignore",
+    "product/README.md",
+    "product/__init__.py",
+    "product/__main__.py",
+    "product/api.py",
+    "product/benchmark.json",
+    "product/benchmark.py",
+    "product/contract.py",
+    "product/engine.py",
+    "product/example.py",
+    "product/index.html",
+    "product/openapi.json",
+    "product/requirements-check.txt",
+    "product/requirements.txt",
+    "product/schema.sql",
+    "product/test_api.py",
+    "product/ui.css",
+    "product/ui.js",
+    "product/workstation.png",
     "PROTOCOL.md",
     "EXTENSION.md",
     "STAGE3.md",
@@ -60,7 +78,7 @@ paths = [
 ]
 with zipfile.ZipFile(root / "report/code.zip", "w") as archive:
     for name in paths:
-        z = zipfile.ZipInfo("retelling-lab/" + name, (2026, 12, 22, 0, 0, 0))
+        z = zipfile.ZipInfo("retelling-lab/" + name, (2026, 12, 23, 0, 0, 0))
         archive.writestr(
             z, (root / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED
         )

@@ -8,13 +8,13 @@ from pypdf.generic import Fit, NameObject, TextStringObject, ArrayObject
 root = Path(__file__).resolve().parents[1]
 nav = json.loads((root / "private" / "nav.json").read_text())
 reader = PdfReader(root / "private/printed.pdf")
-assert len(reader.pages) == len(nav)
+assert len(reader.pages) == len(nav) == 25
 out = PdfWriter(clone_from=reader)
 out.add_metadata(
     {
         "/Title": "Как меняется пересказ за 48 часов",
         "/Author": "Изуткина Александра, 617 гр",
-        "/Subject": "Детали, микросюжеты и проверка связи с КНОКС",
+        "/Subject": "Исследование динамики пересказов и архитектура рабочего места специалиста",
     }
 )
 out.root_object[NameObject("/Lang")] = TextStringObject("ru-RU")
@@ -45,11 +45,12 @@ for i, p in enumerate(r.pages):
         a = ref.get_object()
         if "/Dest" in a:
             target = pages[a["/Dest"][0].indirect_reference.idnum]
-            if not i:
+            # Ignore footer navigation when validating the contents grid.
+            if not i and float(a["/Rect"][1]) > 50:
                 targets.append(target)
         if "/A" in a and "/URI" in a["/A"]:
             urls.append(a["/A"]["/URI"])
-assert set(range(1, len(nav))).issubset(targets)
+assert sorted(targets) == list(range(1, len(nav)))
 assert all(u.startswith("https://") for u in urls)
 print(
     "Verified",
