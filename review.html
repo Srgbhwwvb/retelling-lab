@@ -17,35 +17,51 @@ tr.scene th{font-size:12px;color:#11675c;background:#eef5f1;padding:5px}tr.chang
 #text{font:17px/1.55 Georgia;max-height:42vh;overflow:auto}#cue{padding:10px;background:#f8f2e7;border-radius:6px;font-size:14px}
 #tabs{display:flex;gap:5px;flex-wrap:wrap}.muted{color:#50686f;font-size:14px}#flow{font-size:14px}
 @media(max-width:840px){main{padding:12px}.grid{display:flex;flex-direction:column}aside{position:static;width:100%}section{padding:12px}h1{font-size:29px}th,td{font-size:12px}}
+.verify{padding:10px 0;border-top:1px solid #dfe5df}.verify label{display:flex;align-items:center;justify-content:space-between;gap:6px}.verify select{font-size:14px;max-width:65%}.verify small{display:block;color:#9b451f;line-height:1.4;margin-top:3px}
+#sceneReview{margin:12px 0}#clockLoss{font-size:14px;color:#355862}#relationSummary{color:#934318;font-weight:600}
+@media(min-width:841px){aside{max-height:calc(100vh - 22px);overflow-y:auto}}@media(max-width:840px){.grid aside{order:-1}}
 </style>
 <main><header><div><div class="eyebrow">ПЕРЕСКАЗЫ  /  ЛОКАЛЬНАЯ СВЕРКА</div><h1>@@TITLE@@</h1></div><select id="who" aria-label="Цепочка"></select></header>
 <p>Сверьте отмеченные полосой детали во всех четырёх текстах. Затем проверьте первый пересказ. Нажатие на ячейку меняет отметку и пересчитывает результат.</p>
 <div class="summary" id="stats"></div>
-<p id="retention"></p><p class="muted">L сравнивает объём пересказов. D показывает среднюю долю деталей первого пересказа, пропущенных в последующих. Пропуски могут компенсироваться новыми деталями.</p>
+<p id="retention"></p><p id="clockLoss"></p><p id="relationSummary"></p><p class="muted">L сравнивает объём пересказов. D показывает среднюю долю деталей первого пересказа, пропущенных в последующих. Пропуски могут компенсироваться новыми деталями.</p>
 <div class="grid"><section><div class="row"><h2>Детали оригинала</h2><label><input id="filter" type="checkbox"> Только изменения</label></div>
 <table id="matrix"></table><p class="muted">«+» означает, что деталь найдена. Рамка выделяет вашу правку. Полоса и фильтр опираются на исходную оценку программы.</p>
 <div class="row"><button id="reset">Сбросить правки цепочки</button><button id="export" class="active">Сохранить JSON</button></div></section>
-<aside><section><div id="tabs"></div><p id="text"></p><div id="cue"></div><h2>Что проверить в этом тексте</h2><p id="events" class="muted" style="white-space:pre-line"></p><h2>Переходы между пересказами</h2><div id="flow"></div></section>
+<aside><section><div id="tabs"></div><p id="text"></p><div id="cue"></div><h2>Что проверить в этом тексте</h2><p id="events" class="muted" style="white-space:pre-line"></p><h2>Сверка микросюжетов</h2><p class="muted">Убедитесь, что действия относятся к нужному герою и времени. Можно изменить оценку целой сцены, сохранив отдельные детали. Выбор действует для открытого пересказа.</p><div id="sceneReview"></div><h2>Переходы между пересказами</h2><div id="flow"></div></section>
 <p class="muted">Индекс потери равен покрытию сразу после чтения минус среднее трёх следующих покрытий. Положительное значение означает уменьшение. Измеряется содержание рассказа, клинические выводы по нему делать нельзя.</p>
 <small>Работает без сети. Сохраните изменения перед закрытием. В выгрузке только отметки и вычисленные показатели.</small></aside></div></main>
 <script>
 const data=@@PAYLOAD@@;
 const el=id=>document.getElementById(id),copy=a=>a.map(v=>v.slice()),all=data.records.map(r=>copy(r.bits));
+const overrides=all.map(()=>Array.from({length:4},()=>Array(6).fill(null)));
 let idx=0,t=0,h=-1;
 const fmt=v=>v.toFixed(2).replace('.',',').replace('-','−');
-function score(b){
+function score(b,person=idx){
  const count=b.map(r=>r.reduce((a,v)=>a+v,0)),cov=count.map(v=>v*100/24);
  const scenes=b.map(r=>[r[0]*r[1],r[4]*r[5]*r[6],r[8]*r[9],r[12]*Math.max(r[13],r[14]),r[16]*r[17],r[20]*r[21]]);
  const missed=b.slice(1).map(a=>count[0]?100*a.filter((v,j)=>!v&&b[0][j]).length/count[0]:null);
  const omission=count[0]?missed.reduce((a,v)=>a+v,0)/3:null;
  const stable=count[0]?100*b[0].filter((v,j)=>v&&b.every(row=>row[j])).length/count[0]:null;
- return {bits:b,count,coverage:cov,omission,stable,omitted_by_time:count[0]?missed:null,loss:(3*count[0]-count[1]-count[2]-count[3])*100/72,scenes}
+ const reviewed=scenes.map((row,i)=>row.map((v,j)=>overrides[person][i][j]??v));
+ const area_loss=cov[0]-(cov[0]+6*cov[1]+71*cov[2]+66*cov[3])/144;
+ return {bits:b,count,coverage:cov,omission,stable,area_loss,omitted_by_time:count[0]?missed:null,loss:(3*count[0]-count[1]-count[2]-count[3])*100/72,scenes:reviewed,scenes_from_bits:scenes,scene_overrides:overrides[person]}
 }
 function draw(){
  const r=data.records[idx],b=all[idx],s=score(b);
  el('stats').innerHTML=data.times.map((a,i)=>'<div><small>'+a+' / '+s.scenes[i].reduce((x,y)=>x+y,0)+' из 6 сцен</small><b>'+s.count[i]+' из 24</b>'+fmt(s.coverage[i])+' %</div>').join('')+'<div><small>Потеря L, п. п.</small><b>'+fmt(s.loss)+'</b>До сверки '+fmt(score(r.bits).loss)+'</div>';
  el('retention').textContent=s.omission===null?'D и устойчивость не определены. В первом пересказе нет отмеченных деталей.':'Пропуски D — '+fmt(s.omission)+' %   ·   Сохранились во всех попытках — '+fmt(s.stable)+' % стартовых деталей';
+ el('clockLoss').textContent='Средняя потеря с учётом времени — '+fmt(s.area_loss)+' п. п. Между замерами предполагается равномерное изменение. На отрезок 4–48 ч приходится 92% времени.';
  const o=r.observations[t];
+ const warnings=(i,j)=>s.scenes_from_bits[i][j]?(r.observations[i].conflicts[j]?'Проверьте героя, отрицание и время действия.':!r.observations[i].local_scenes[j]?'В окне из 40 слов полная сцена не найдена. Проверьте связь фрагментов.':''):'';
+ const unresolved=data.times.map((time,i)=>data.scenes.some((_,j)=>warnings(i,j)&&overrides[idx][i][j]===null)?time:null).filter(Boolean);
+ el('relationSummary').textContent=unresolved.length?'Есть спорные сцены. Откройте вкладки — '+unresolved.join(', ')+'.':'';
+ el('sceneReview').innerHTML=data.scenes.map((name,j)=>{
+  let choice=overrides[idx][t][j];
+  let auto=s.scenes_from_bits[t][j]?'есть':'нет';
+  let opts=[['','По деталям — '+auto],['1','Сцена есть'],['0','Сцены нет']].map(([value,label])=>'<option value="'+value+'"'+(String(choice??'')===value?' selected':'')+'>'+label+'</option>').join('');
+  return '<div class="verify"><label>'+name+'<select data-scene="'+j+'">'+opts+'</select></label><small>'+warnings(t,j)+'</small></div>';
+ }).join('');
  el('events').textContent=['Возможные замены — '+(o.substitutions.join(', ')||'не найдены'),'Дополнения — '+(o.additions.join(', ')||'не найдены'),'Ориентиров сюжета — '+o.anchors+' из 5. Согласованных пар — '+(o.order===null?'нет оценки':fmt(o.order)+' %'),o.length+' слов · '+fmt(100*s.count[t]/o.length)+' детали на 100 слов','Подсказки о событиях основаны на тексте. Правки матрицы влияют на плотность и динамику.'].join('\n');
  let html='<tr><th>Признак</th>'+data.times.map(a=>'<th>'+a+'</th>').join('')+'</tr>';
  for(let g=0;g<6;g++){
@@ -64,6 +80,7 @@ el('who').onchange=e=>{idx=+e.target.value;t=0;h=-1;draw()};el('filter').onchang
 el('matrix').onmouseover=e=>{if(e.target.dataset.cell){const [i,j]=e.target.dataset.cell.split(',').map(Number);el('cue').textContent=data.times[i]+' / '+data.names[j]+' — '+(data.records[idx].evidence[i][j]||'автоматического совпадения нет')}};
 el('matrix').onclick=e=>{if(!e.target.dataset.cell)return;[t,h]=e.target.dataset.cell.split(',').map(Number);all[idx][t][h]^=1;draw()};
 el('tabs').onclick=e=>{if(e.target.dataset.t!==undefined){t=+e.target.dataset.t;h=-1;draw()}};
-el('reset').onclick=()=>{all[idx]=copy(data.records[idx].bits);draw()};
+el('sceneReview').onchange=e=>{const j=e.target.dataset.scene;if(j===undefined)return;overrides[idx][t][+j]=e.target.value===''?null:Number(e.target.value);draw()};
+el('reset').onclick=()=>{all[idx]=copy(data.records[idx].bits);overrides[idx].forEach(row=>row.fill(null));draw()};
 el('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all.map(score),null,2)],{type:'application/json'}));a.download='reviewed.json';a.click();URL.revokeObjectURL(a.href)};draw();
 </script></html>

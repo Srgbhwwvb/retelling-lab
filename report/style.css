@@ -44,3 +44,7 @@ th{color:#385963;background:#eaf1f1;font-size:13px;font-weight:700}th:first-chil
  .follow .dense td,.follow .dense th{padding:6px 7px}.follow h3{margin-top:16px}.follow .band{margin:14px 0 16px}.follow .num{font-size:29px}
  .follow figure{margin:13px 0}#p19 td,#p19 th{padding:7px 8px}#p11 .dense td,#p11 .dense th{padding:5px 7px}#p12 .band{margin:12px 0 14px}
 }
+@media screen and (min-width:821px),print{
+ #p12 .dense td,#p12 .dense th,#p17 .dense td,#p17 .dense th,#p18 .dense td,#p18 .dense th{padding:5px 7px}
+ #p12 h3,#p18 h3{margin-top:13px}
+}

@@ -12,7 +12,10 @@ from evaluate_change import gap
 from features import NAMES, SCENES, dynamics, words
 from language import TITLES, events, speech
 from refined import detect
+from relations import conflicts
 from rules import detect as legacy_detect
+from scene_study import local_scenes
+from time_study import area_loss
 
 HERE = Path(__file__).resolve().parent
 
@@ -33,6 +36,8 @@ def process(chain, legacy=False):
         metrics = speech(text)
         annotations.append(
             dict(
+                conflicts=conflicts(text),
+                local_scenes=local_scenes(text).tolist(),
                 substitutions=[k for k, on in zip(TITLES[:7], flags[:7]) if on],
                 additions=[k for k, on in zip(TITLES[7:], flags[7:]) if on],
                 density=float(count * 100 / metrics["length"]),
@@ -47,6 +52,7 @@ def process(chain, legacy=False):
         stable=float(stable) if np.isfinite(stable) else None,
         omitted_by_time=missed if np.isfinite(drop) else None,
         observations=annotations,
+        area_loss=area_loss(d["coverage"]),
         counts=bits.sum(1),
         **d,
         review=[NAMES[i] for i in np.flatnonzero(bits.max(0) != bits.min(0))],

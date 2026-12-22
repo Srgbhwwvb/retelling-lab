@@ -1,0 +1,3 @@
+4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca  .models/nli/config.json
+3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810  .models/nli/tokenizer.json
+7d39629484bdad052176a0cff26ffe408d8c2b69c7abd242716fee320badd661  .models/nli/model.onnx

@@ -5,8 +5,10 @@ changes the coverage index. It can be accepted or dismissed by a reader.
 """
 
 import re
+
 import numpy as np
-from features import words, scenes
+
+from features import scenes, words
 from refined import detect
 
 DAD = r"(?:отец|папа|дед|дедушка|старик|брат)"
