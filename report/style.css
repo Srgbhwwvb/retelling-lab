@@ -1,66 +1,62 @@
-*{box-sizing:border-box}html{background:#e2e8e7;scroll-behavior:smooth}body{margin:0;color:#163444;font:16px/1.49 Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-a{color:#08665f;text-decoration:none}a:hover{text-decoration:underline}article{width:210mm;height:296.8mm;margin:20px auto;background:#fff;position:relative;padding:13mm 16mm 15mm;box-shadow:0 2px 13px #122c3822;page-break-after:always}
-article:last-of-type{page-break-after:auto}
-header,footer,.tag,.sectionlabel{font-size:11.5px;line-height:1.23;text-transform:uppercase;letter-spacing:1.45px;font-weight:700;color:#23655e}
-header,footer{display:flex;justify-content:space-between;align-items:center}header{border-top:3px solid #123443;padding:12px 0 0;margin-bottom:25px}header b{font-size:14px;color:#143442}
-footer{position:absolute;left:16mm;right:16mm;bottom:10mm;letter-spacing:.65px;padding-top:10px;border-top:1px solid #c6d9d5;font-size:10px;color:#627980}footer a{color:#496771}
-h1,h2,.big,.num{font-family:Georgia,'Times New Roman',serif;font-weight:normal;color:#113444}h1{font-size:52px;line-height:1.02;letter-spacing:-1.6px;margin:0 0 16px}
-h2{font-size:36px;line-height:1.09;letter-spacing:-.7px;margin:0 0 14px}h3{margin:20px 0 7px;font-size:19px;line-height:1.25;color:#103e46}p{margin:0 0 12px}strong,b{color:#133c48}main{display:flow-root}
-.intro{color:#35535f;font-size:18px;line-height:1.42;margin:0 0 21px}
-.note,figcaption,.ref{font-size:13.6px;line-height:1.4;color:#506874}figcaption{margin:6px 0 0}.note{margin:10px 0}
-.call{background:#edf5f2;padding:14px 18px;border-left:4px solid #107d70;margin:17px 0}.call b{color:#0a6056}
-.warm{background:#fbf1e7;border-color:#c16532}.warm b{color:#934417}.call p:last-child,.col p:last-child{margin-bottom:0}
-.author{font-size:25px;font-weight:bold;margin:0 0 21px;color:#113444}
-figure{margin:17px 0}svg{display:block;width:100%;height:auto}svg text{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
-table{width:100%;border-spacing:0;border-collapse:collapse;font-size:15px;line-height:1.31}th,td{padding:9px 9px;border-bottom:1px solid #cedddd;text-align:right;vertical-align:top}
-th{color:#385963;background:#eaf1f1;font-size:13px;font-weight:700}th:first-child,td:first-child{text-align:left}
-.left td,.left th{text-align:left}.left td:first-child{font-weight:bold;color:#134750}.dense td,.dense th{padding:6px 8px;font-size:14px}.dense th{font-size:12.8px}
-.mark td{font-weight:bold;color:#006356;background:#e3f3ec}
-.band{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 21px;gap:15px}
-.band>div{border-top:2px solid #177d71;padding-top:10px;color:#4b636b;font-size:14px;line-height:1.32}
-.num{display:block;font-size:32px;line-height:1.12;margin-bottom:5px;color:#08665f;letter-spacing:-1px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:12px 0}.cols h3{margin:0 0 7px}.col{min-width:0}
-.formula{padding:15px 20px;margin:15px 0;background:#133e49;color:white;font:22px/1.38 Georgia;letter-spacing:.1px}
-.formula small{display:block;font:14px/1.4 Arial;color:#c6e2de;margin-top:8px}code,pre{font:14px/1.45 'Courier New',monospace}code{color:#145c58}pre{white-space:pre-wrap;background:#f0f3f4;padding:12px 15px;margin:10px 0;overflow-wrap:anywhere}
-.sources p{font-size:14.6px;line-height:1.36;margin:0 0 10px;padding-left:34px;position:relative}.sources span{position:absolute;left:0;color:#187365;font-weight:700}.sources a{font-weight:bold}
-.toc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(12,auto);grid-auto-flow:column;column-gap:23px;margin-top:8px}
-.toc a{padding:7px 0;border-bottom:1px solid #d5e0dc;font-size:14px;display:flex;align-items:baseline;color:#163d4b}
-.toc span{font-size:13px;min-width:29px;font-weight:bold;color:#168071}.hero{background:#123d47;padding:21px 24px;color:#fff;margin:18px 0 21px}.hero p{margin:0;color:#dceee9;font-size:16px}.hero .big{font-size:27px;color:white;line-height:1.16;margin-bottom:11px}
-.hero .tag{color:#95d6c6;margin-bottom:12px}.hlinks{display:flex;gap:18px;margin:18px 0;font-weight:bold;font-size:14px}
-.smalldesc{font-size:14.7px;line-height:1.4}@media print{@page{size:A4;margin:0}html{background:white}article{margin:0;box-shadow:none}.screen{display:none!important}}
-@media screen and (max-width:820px){body{font-size:16px}article{height:auto;min-height:0;width:100%;margin:12px 0;padding:24px 18px}footer{position:static;margin-top:26px}header{margin-bottom:18px}h1{font-size:37px}h2{font-size:30px}.author{font-size:21px}.intro{font-size:17px}.cols,.toc{display:block}.col{margin:11px 0}.band{gap:9px}.band .num{font-size:23px}.hlinks{flex-wrap:wrap}.scroll{overflow-x:auto}table{font-size:14px;min-width:510px}.heat{min-width:380px}figure{overflow-x:auto}svg{min-width:510px}.formula{font-size:18px}.hero{padding:18px}.hero .big{font-size:24px}}
-
-.toc-label{font-size:11px;letter-spacing:1px;margin:9px 0}
-@media screen and (min-width:821px),print{
- #p1 header{margin-bottom:20px}#p1 .hlinks{margin:14px 0 0}#p1 .hero{margin:14px 0;padding:17px 22px}
- #p1 .hero p{line-height:1.35}#p1 .toc a{padding:4px 0;line-height:1.3}#p1 .band{margin:13px 0}#p1 h3{margin-top:16px}
- #p1 .author{margin-bottom:13px}#p1 .intro{margin-bottom:12px}
- #p2 .band{margin:10px 0 14px}#p2 h3{margin-top:13px}#p2 .call{margin:12px 0}
- #p2 main,#p4 main,#p5 main,#p6 main,#p7 main{line-height:1.425}
- #p2 p,#p4 p,#p5 p,#p6 p,#p7 p{margin-bottom:9px}
- #p2 .intro,#p4 .intro,#p5 .intro,#p6 .intro,#p7 .intro{margin-bottom:14px}
- #p4 td,#p4 th{padding:8px}#p5 .formula{margin:12px 0;padding:12px 18px;font-size:21px}#p5 h3{margin-top:14px}
- .follow main{line-height:1.415}.follow .intro{font-size:17.5px;margin-bottom:16px}.follow p{margin-bottom:11px}.follow .call{margin:14px 0;padding:13px 15px}
- .follow .dense td,.follow .dense th{padding:6px 7px}.follow h3{margin-top:16px}.follow .band{margin:14px 0 16px}.follow .num{font-size:29px}
- .follow figure{margin:13px 0}#p19 td,#p19 th{padding:7px 8px}#p11 .dense td,#p11 .dense th{padding:5px 7px}#p12 .band{margin:12px 0 14px}
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #111;
+  background: #eee;
+  font: 12.5pt/1.43 "Times New Roman", "Liberation Serif", Times, serif;
 }
-@media screen and (min-width:821px),print{
- #p12 .dense td,#p12 .dense th,#p17 .dense td,#p17 .dense th,#p18 .dense td,#p18 .dense th{padding:5px 7px}
- #p12 h3,#p18 h3{margin-top:13px}
+article {
+  margin: 15px auto;
+  width: 210mm; height: 296.8mm;
+  padding: 21mm 21mm 20mm 25mm;
+  background: white;
+  position: relative; break-after: page;
 }
-
-.workstation{display:block;width:94%;margin:auto;border:1px solid #d5e0dc;border-radius:6px}
-.data-map td:first-child,.api-map td:first-child,.api-map td:nth-child(2){font:13px/1.38 Menlo,monospace;color:#145c58}
-.api-map td:nth-child(2){width:34%;overflow-wrap:anywhere}.pilot td:first-child{width:20%}.pilot td:last-child{width:31%}
-#p22 pre{font:13px/1.35 Menlo,monospace;color:#fff;background:#143f49;padding:12px 14px}
-@media screen and (min-width:821px),print{
- #p1 .toc a{padding:3.6px 0}#p1 .hlinks{margin:11px 0 0}#p1 .note{margin:6px 0}#p1 h3{margin-top:11px}
- #p1 .hero .tag{margin-bottom:8px}#p1 .hero .big{margin-bottom:7px}#p1 .hero{margin:12px 0}
- #p1 .band{margin:10px 0}#p1 .band>div{padding-top:6px}#p1 .band .num{font-size:29px}
- #p20 main,#p21 main,#p22 main,#p23 main,#p24 main{font-size:15.5px;line-height:1.415}
- #p20 .intro,#p21 .intro,#p22 .intro,#p23 .intro,#p24 .intro{margin-bottom:12px}
- #p20 h3,#p21 h3,#p22 h3,#p23 h3,#p24 h3{margin-top:14px}
- #p21 .dense td,#p22 .dense td,#p23 .dense td{padding:5px 7px}
- #p21 .data-map td:first-child,#p22 .api-map td:first-child,#p22 .api-map td:nth-child(2){font-size:12.4px}
- #p25 .sources p{margin-bottom:8px}
+article:last-of-type { break-after: auto }
+h1, h2, h3 { line-height: 1.18; text-align: left; break-after: avoid }
+h1 { margin: 0 0 7pt; font-size: 19pt; text-align: center }
+h2 { margin: 14pt 0 8pt; font-size: 15pt }
+h3 { margin: 12pt 0 6pt; font-size: 13.5pt }
+main > :first-child { margin-top: 0 }
+p { margin: 0 0 4pt; text-align: justify; text-indent: 8mm }
+.author, .formula { text-align: center; text-indent: 0; margin: 7pt 0 }
+.author { margin-bottom: 16pt }
+.abstract { text-indent: 0; font-size: 11.75pt; margin: 0 5mm 12pt }
+.formula { font-size: 13pt; line-height: 1.25 }
+sub, sup { font-size: 75%; line-height: 0 }
+table {
+  border-collapse: collapse; width: 100%; margin: 11pt 0 9pt;
+  font-size: 11.3pt; line-height: 1.22;
+  border-top: 0.8pt solid; border-bottom: 0.8pt solid;
+  font-variant-numeric: tabular-nums;
+}
+caption { text-align: left; font-style: italic; margin-bottom: 5pt }
+th, td { padding: 3.1pt 4pt; text-align: right; vertical-align: top }
+th { font-weight: normal; border-bottom: 0.6pt solid }
+td:first-child, th:first-child, .text td, .text th { text-align: left }
+td:first-child, th:first-child { padding-left: 1pt }
+.text td:first-child { white-space: nowrap; padding-right: 10pt }
+.api td:nth-child(2) { white-space: nowrap }
+.note { text-align: left; text-indent: 0; font-size: 11pt; line-height: 1.3; margin: -3pt 0 8pt }
+a { color: inherit; text-decoration-thickness: .5pt; text-underline-offset: 1.5pt }
+code, pre { font-family: "Courier New", "Liberation Mono", monospace; font-size: .86em }
+pre { text-align: left; line-height: 1.36; font-size: 10.6pt; margin: 8pt 0 8pt 5mm; white-space: pre-wrap }
+ol { font-size: 11.6pt; line-height: 1.32; margin: 6pt 0 12pt; padding-left: 7mm }
+li { padding-left: 2pt; margin-bottom: 5pt }
+footer { position: absolute; bottom: 10mm; left: 0; right: 0; font-size: 11pt; text-align: center }
+@media print {
+  body { background: white; color: black }
+  article { margin: 0 }
+  a { text-decoration: none }
+  .downloads { display: none }
+}
+@media screen and (max-width: 805px) {
+  body { background: white }
+  article { margin: 0 auto; width: 100%; height: auto; padding: 16pt 5vw; max-width: 43em }
+  footer { display: none }
+  p { text-align: left }
+  .scroll { overflow-x: auto }
+  pre, code { overflow-wrap: anywhere }
+  .api td:nth-child(2) { white-space: normal }
 }

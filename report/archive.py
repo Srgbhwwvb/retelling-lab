@@ -1,5 +1,5 @@
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 paths = [
@@ -21,7 +21,6 @@ paths = [
     "product/test_api.py",
     "product/ui.css",
     "product/ui.js",
-    "product/workstation.png",
     "PROTOCOL.md",
     "EXTENSION.md",
     "STAGE3.md",
