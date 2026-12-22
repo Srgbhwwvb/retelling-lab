@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пересказы. Архитектура рабочего места специалиста</title>
+<style>
+*{box-sizing:border-box}html{background:#e2ebe8;color:#153746;font:15.5px/1.44 Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0}article{width:210mm;height:296.8mm;margin:20px auto;background:#fff;position:relative;padding:13mm 16mm 16mm;box-shadow:0 3px 14px #14374414;break-after:page}
+article:last-of-type{break-after:auto}header,footer,.title,.label{font:bold 11px/1.35 Arial,sans-serif;letter-spacing:1.55px;text-transform:uppercase;color:#136a60}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{border-top:3px solid #163f49;padding-top:12px;margin:0 0 25px}header b{font-size:14px;color:#143442}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #c6d9d5;padding-top:9px;font-size:10px;letter-spacing:.7px;color:#546f74}
+h1,h2,.big{font:normal 37px/1.1 Georgia,serif;letter-spacing:-.6px;color:#103643;margin:0 0 13px}h1{font-size:45px}h3{font-size:18px;line-height:1.2;margin:18px 0 7px}p,ul{margin:0 0 11px}li{margin-bottom:6px}a{color:#08685d;text-decoration:none}a:hover{text-decoration:underline}
+.lead{font-size:18px;line-height:1.4;margin-bottom:19px;color:#3c5962}.note,figcaption{font-size:13.5px;color:#48656e;line-height:1.4;margin:8px 0 12px}
+.banner{background:#103f46;color:#f8fffa;border-radius:10px;padding:20px 23px;margin:17px 0 19px}.banner .label{color:#9edac9;margin-bottom:10px}.banner .big{font-size:27px;color:white;line-height:1.2;margin-bottom:10px}.banner p:last-child{margin:0}
+.call{background:#edf5f2;border-left:4px solid #097666;padding:13px 15px;margin:14px 0}.warn{background:#fbf2e6;border-color:#a76330}.call b{color:#175449}.warn b{color:#87411c}
+table{width:100%;border-collapse:collapse;font-size:14.25px;line-height:1.37;margin:9px 0 13px}td,th{padding:7px 8px;vertical-align:top;border-bottom:1px solid #d5e0dc;text-align:left}th{font-size:12px;line-height:1.25;color:#36575e;background:#e6eeed}tbody tr:last-child td{border-bottom:1px solid #b9cdca}td:first-child{color:#174a4e;font-weight:bold}.dense td{padding:6px 7px}.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.mark td{background:#e0f3eb;color:#075b50;font-weight:bold}
+code,pre{font:13.3px/1.42 "SFMono-Regular",Menlo,monospace}code{color:#125d54;overflow-wrap:anywhere}pre{background:#133d44;color:#eef9f4;padding:13px 15px;margin:9px 0 13px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}pre em{color:#9fe0c8;font-style:normal}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0;gap:14px}.stats>div{border-top:2px solid #338778;padding-top:8px;color:#49636c;font-size:13px}.stats strong{font:normal 28px/1.2 Georgia;display:block;color:#12695e;margin-bottom:3px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}nav a{display:flex;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #d8e3df;font-size:14px;color:#153746}nav b{color:#0a7566}.shot{display:block;width:100%;border:1px solid #d5e1dd;border-radius:7px}svg{display:block;width:100%;font-family:Arial,sans-serif}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.steps div{background:#eaf3ef;border-radius:7px;padding:11px 9px;font-size:13px}.steps b{display:block;color:#0b6a5e;font-size:15px;margin-bottom:3px}#p5 code{font-size:12.45px}#p5 td:first-child{white-space:nowrap}#p5 td:nth-child(2){width:34%}#p6 pre{font-size:12.8px;line-height:1.37}#p6 h3{margin-top:14px}#p7 td{padding:6px 8px}#p9 .note{font-size:13px}
+@media print{@page{size:A4;margin:0}html{background:white}article{box-shadow:none;margin:0}}
+@media screen and (max-width:820px){article{width:100%;height:auto;margin:8px auto;padding:24px 16px}footer{position:static;margin-top:24px}h1,h2{font-size:31px}table{font-size:13px;overflow-wrap:anywhere}nav,.steps{grid-template-columns:1fr 1fr}#p5 td:first-child{white-space:normal}td,th{padding:6px 3px}.stats{gap:7px}.stats strong{font-size:22px}}
+@media print{#p4 table,#p5 table,#p7 table,#p8 table{line-height:1.31}#p4 td,#p5 td,#p7 td,#p8 td{padding:5px 7px}#p1 .banner,#p2 .steps{margin:12px 0}#p6 pre{padding:11px 14px}#p6 p{margin-bottom:8px}#p7 h3,#p8 h3,#p9 h3{margin-top:14px}#p7 .stats{margin:12px 0}#p2 .shot{width:96%;margin:auto}}
+</style></head><body>
+<article id="p1"><header><span>Спецкурс / Второй проект / Продуктовая часть</span><b>01</b></header>
+<h1>Пересказы за 48 часов</h1>
+<p class="lead">Архитектура рабочего места для нейропсихолога и исследователя</p>
+<div class="banner"><div class="label">Цель продукта</div><div class="big">Помочь специалисту увидеть, какие детали рассказа исчезли, вернулись или появились, и сохранить проверенный результат.</div><p>Четыре пересказа одного человека образуют цепочку. С каждой отметки можно перейти к исходному тексту.</p></div>
+<h3>Какое решение принимает специалист</h3>
+<p>В двух текстах может быть по 12 деталей разного состава. Специалист видит выбывшие и новые детали, сверяет их с фрагментами и решает, отражает ли расхождение изменение пересказа или ошибку алгоритма.</p>
+<div class="stats"><div><strong>4 текста</strong>сразу, через 40 мин, 4 и 48 ч</div><div><strong>24 детали</strong>шесть сцен одного рассказа</div><div><strong>1 отчёт</strong>с исходной и итоговой оценками</div></div>
+<h3>Граница клинического вывода</h3>
+<p>В задании Андреюка обязательна количественная оценка изменений. Связь со шкалой КНОКС — желательный исследовательский результат. Сумма баллов характеризует тяжесть нарушений. Код диагноза отвечает на другой вопрос.</p>
+<p>В работе 22 цепочки, 21 надёжное сопоставление со шкалой и нет здоровой контрольной группы. Для потери содержания и КНОКС получили ρ = 0,198. Ожидаемая связь не подтвердилась. Прототип не выдаёт диагноз, риск заболевания или прогноз балла.</p>
+<h3>Как устроен прототип</h3>
+<nav><a href="#p2"><b>02</b>Работа специалиста</a><a href="#p3"><b>03</b>Архитектура и расчёт</a><a href="#p4"><b>04</b>Хранение и версии</a><a href="#p5"><b>05</b>Контракт HTTP API</a><a href="#p6"><b>06</b>Запросы и ответы</a><a href="#p7"><b>07</b>Время, память и диск</a><a href="#p8"><b>08</b>Доступ и сбои</a><a href="#p9"><b>09</b>Пилот и развитие</a></nav>
+<p class="note">Изуткина Александра, 617 гр. · Декабрь 2026 · <a href="https://github.com/Srgbhwwvb/retelling-lab/tree/main/product">Репозиторий и инструкция запуска</a></p>
+<footer><span>Рабочее место специалиста</span><span>Версия 1.0</span><a href="#p2">01 / 09</a></footer></article>
+<article id="p2"><header><span>Продукт / Рабочий сценарий</span><b>02</b></header>
+<h2>От первого пересказа до сверки</h2>
+<p class="lead">Рабочее место сохраняет промежуточные результаты. Между сеансами можно остановить сервер и выключить ноутбук.</p>
+<img class="shot" src="workstation.png" alt="На экране четыре замера, подсказка к детали Обычай и матрица отметок по сценам.">
+<figcaption>Работающий интерфейс на вымышленном примере. При выборе ячейки слева открывается нужный пересказ и фрагмент, по которому сработало правило.</figcaption>
+<div class="steps"><div><b>1 · Собрать</b>Сохранить текст и время каждого замера.</div><div><b>2 · Рассчитать</b>Выбрать правила или правила с E5.</div><div><b>3 · Сверить</b>Проверить старт, изменения и сцены.</div><div><b>4 · Подтвердить</b>Закрыть правки и выгрузить JSON.</div></div>
+<p>Оператор работает с готовыми транскрипциями рассказа «Об одиночестве». Он вручную вводит текст и число минут от первого замера. Плановый слот 40 минут и фактическое время 43 минуты хранятся отдельно. Расхождение видно при сверке.</p>
+<div class="call"><b>Если запись пропущена.</b> Сохраняется черновик. До появления всех четырёх текстов индекс недоступен. Пропущенный сеанс не равен нулевому покрытию.</div>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p3">02 / 09</a></footer></article>
+<article id="p3"><header><span>Система / Компоненты</span><b>03</b></header>
+<h2>Один процесс на рабочем месте</h2>
+<p class="lead">Браузер и сервис работают на одном ноутбуке. Загрузка весов требуется только при подготовке E5. При расчёте исходные тексты остаются на устройстве.</p>
+<svg viewBox="0 0 672 310" role="img" aria-label="Браузер обращается к FastAPI. Сервис управляет расчётом, SQLite и выдачей отчёта. E5 читает локальные веса.">
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#287767"/></marker></defs>
+<rect x="1" y="1" width="670" height="308" rx="12" fill="#f3f7f5" stroke="#bfd5cd"/>
+<g fill="#16454c"><rect x="20" y="23" width="180" height="69" rx="8"/><rect x="246" y="23" width="180" height="69" rx="8"/><rect x="472" y="23" width="180" height="69" rx="8"/></g>
+<g text-anchor="middle" fill="#fff" font-size="16" font-weight="bold"><text x="110" y="51">Браузер</text><text x="336" y="51">FastAPI</text><text x="562" y="51">Расчёт</text></g>
+<g text-anchor="middle" fill="#d0ebe1" font-size="12.5"><text x="110" y="73">Ввод и проверка</text><text x="336" y="73">Доступ и версии</text><text x="562" y="73">Правила · E5 по выбору</text></g>
+<g stroke="#287767" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"><path d="M204 57H242"/><path d="M430 57H468"/><path d="M336 97V178"/></g>
+<g stroke="#287767" stroke-width="1.7" marker-end="url(#arrow)"><path d="M110 97V178"/><path d="M562 178V97"/></g>
+<g text-anchor="middle" fill="#23594f" font-size="13"><text x="110" y="129">Скачать</text><text x="110" y="148">после сверки</text><text x="401" y="130">Транзакции</text><text x="401" y="149">чтения и записи</text><text x="562" y="129">Загрузить</text><text x="562" y="148">один раз</text></g>
+<g fill="#dbeee5" stroke="#afcec1"><rect x="20" y="183" width="180" height="74" rx="8"/><rect x="246" y="183" width="180" height="74" rx="8"/><rect x="472" y="183" width="180" height="74" rx="8"/></g>
+<g text-anchor="middle" fill="#114b41" font-size="16" font-weight="bold"><text x="110" y="213">Отчёт JSON</text><text x="336" y="213">SQLite</text><text x="562" y="213">Файлы модели</text></g>
+<g text-anchor="middle" fill="#315953" font-size="12.5"><text x="110" y="235">Без транскрипций</text><text x="336" y="235">5 связанных таблиц</text><text x="562" y="235">ONNX и токенизатор</text></g>
+<text x="336" y="288" text-anchor="middle" fill="#41675f" font-size="13">Локальный HTTP по адресу 127.0.0.1:8765 · один процесс Uvicorn</text></svg>
+<h3>Что происходит при расчёте</h3>
+<p><b>1. Проверка входа.</b> Сервис читает четыре текста и версию цепочки в одной транзакции. Затем закрывает её, чтобы вычисления не удерживали блокировку базы.</p>
+<p><b>2. Разбор содержания.</b> Правила второго этапа строят матрицу из 4 × 24 отметок. Из неё получаем шесть сцен, переходы и показатели динамики. Если роль или время действия спорны, в интерфейсе появляется знак «!».</p>
+<p><b>3. Дополнительный анализ.</b> По запросу E5 сравнивает блоки примерно по 12 слов с шестью сценами. Возвращаются близость к теме, связь соседей и порядок сцен. Для пересказа короче 24 слов оценки нет. E5 не меняет отметки и индексы.</p>
+<p><b>4. Запись.</b> Сервис повторно проверяет версию под блокировкой записи. Результат и событие сохраняются вместе. При конфликте расчёт отбрасывается, пользователь получает HTTP 412.</p>
+<div class="call"><b>Почему синхронно.</b> На ноутбуке 95% прогретых запросов с E5 укладывались в 0,43 с. Одному оператору достаточно одного вычислительного слота. Модели mDeBERTa, прогнозные кривые и групповые тесты остались в исследовательской части.</div>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p4">03 / 09</a></footer></article>
+<article id="p4"><header><span>Система / Данные и состояния</span><b>04</b></header>
+<h2>Где хранится каждый результат</h2>
+<p class="lead">Рабочая база — <code>private/workstation/cases.sqlite3</code>. Записи связаны UUID цепочки. Веса E5 хранятся отдельно в <code>.models/</code>.</p>
+<table><thead><tr><th>Таблица</th><th>Ключ и содержимое</th><th>Когда меняется</th></tr></thead><tbody>
+<tr><td>cases</td><td>id, версия, состояние, время создания и последнего изменения в UTC</td><td>При каждом принятом действии</td></tr>
+<tr><td>retellings</td><td>Пара case_id и slot, фактическое время, полный текст</td><td>До анализа, максимум четыре строки</td></tr>
+<tr><td>analyses</td><td>Одна строка на цепочку. Профиль, версия алгоритма, исходные оценки</td><td>Один раз после расчёта</td></tr>
+<tr><td>events</td><td>Пара case_id и version, время, вид действия, список правок в JSON</td><td>Новая строка на каждую версию</td></tr>
+<tr><td>reports</td><td>Один подтверждённый снимок с автоматической и проверенной оценками</td><td>При подтверждении, далее только чтение</td></tr>
+</tbody></table>
+<p class="note">Все дочерние таблицы связаны с cases через внешний ключ с каскадным удалением. Схема базы доступна в <a href="https://github.com/Srgbhwwvb/retelling-lab/blob/main/product/schema.sql">schema.sql</a>. Тексты и фрагменты подсказок в журнал не записываются.</p>
+<h3>Жизненный цикл одной цепочки</h3>
+<div class="steps"><div><b>draft →</b>Введено от 0 до 3 текстов.</div><div><b>ready →</b>Есть 4 текста. Можно исправить ввод.</div><div><b>review →</b>Тексты закрыты. Правки отдельно.</div><div><b>confirmed</b>Снимок готов к выдаче.</div></div>
+<p>До анализа текст можно заменить, прежняя редакция не сохраняется. После расчёта меняются только отметки. Ошибка в самом тексте потребует новой цепочки. Исходная оценка сохраняется рядом с правками.</p>
+<h3>Как читать числа</h3>
+<p>C — процент найденных деталей из 24. Потеря L равна стартовому C минус среднее трёх отсроченных C. Пропуски D — средняя доля стартовых деталей, отсутствующих в трёх следующих текстах.</p>
+<div class="call"><b>Пример.</b> Для 18, 11, 15 и 12 деталей L = 22,22 п. п. В трёх отсроченных текстах отсутствуют 7, 4 и 7 стартовых деталей. D = 18 / 54 = 33,33%. Если на старте нет отметок, D принимает значение null. Правка сцены не меняет L и D.</div>
+<p class="note">Вес отсроченных замеров одинаков. Фактическое время служит для контроля протокола. Отрицательная L означает рост покрытия.</p>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p5">04 / 09</a></footer></article>
+<article id="p5"><header><span>Интеграция / HTTP API</span><b>05</b></header>
+<h2>Контракт локального сервиса</h2>
+<p class="lead">Базовый адрес <code>http://127.0.0.1:8765</code>. В таблице <code>C</code> обозначает <code>/v1/cases/{case_id}</code>. Идентификатор цепочки создаёт клиент в формате UUIDv4.</p>
+<table class="dense"><thead><tr><th>Метод</th><th>Маршрут</th><th>Вход и результат</th></tr></thead><tbody>
+<tr><td>GET</td><td><code>/healthz</code></td><td>Без ключа. 200, если процесс и чтение базы доступны. Загрузку E5 не проверяет.</td></tr>
+<tr><td>POST</td><td><code>/v1/cases</code></td><td>case_id, protocol. Создаёт черновик. 201, Location и ETag. Повторный UUID даёт 409.</td></tr>
+<tr><td>GET</td><td><code>/v1/cases?limit=50&amp;offset=0</code></td><td>200, карточки без текстов, последние изменения первыми. От 1 до 100 строк.</td></tr>
+<tr><td>GET</td><td><code>C</code></td><td>200, тексты, время, история, результат, фрагменты для сверки и ETag.</td></tr>
+<tr><td>PUT</td><td><code>C/retellings/{slot}</code></td><td>text и elapsed_min. Запись или замена в слоте 0, 40, 240 или 2880. 200 и новая версия.</td></tr>
+<tr><td>POST</td><td><code>C/analysis</code></td><td>profile принимает rules или e5. Синхронно сохраняет расчёт и возвращает 200, review.</td></tr>
+<tr><td>PATCH</td><td><code>C/review</code></td><td>Массив edits, от 1 до 120 разных ячеек. 200 и новая версия. Текущие числа доступны по GET.</td></tr>
+<tr><td>POST</td><td><code>C/confirm</code></td><td>Без тела. 200, confirmed. Сохраняет неизменяемый снимок результата.</td></tr>
+<tr><td>GET</td><td><code>C/report</code></td><td>200, JSON с показателями и правками. До подтверждения возвращается 409.</td></tr>
+<tr><td>DELETE</td><td><code>C</code></td><td>Из любого состояния. Удаляет цепочку и связанные строки. 204 без тела.</td></tr>
+</tbody></table>
+<h3>Что клиент передаёт в заголовках</h3>
+<pre>Authorization: Bearer &lt;ключ текущего запуска&gt;
+Content-Type: application/json
+If-Match: "5"</pre>
+<p>Для всех запросов <code>/v1</code> нужен ключ. При изменении цепочки в If-Match передают ETag с кавычками. Тело кодируется в UTF-8. Клиент выставляет Content-Length.</p>
+<div class="call"><b>Проверяемая спецификация.</b> В <a href="https://github.com/Srgbhwwvb/retelling-lab/blob/main/product/openapi.json">openapi.json</a> указаны типы, заголовки и ответы. Контракт проверен валидатором OpenAPI 3.1 и тестом на совпадение с кодом FastAPI.</div>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p6">05 / 09</a></footer></article>
+<article id="p6"><header><span>Интеграция / Сквозной пример</span><b>06</b></header>
+<h2>Одна цепочка в запросах</h2>
+<p class="lead">Запуск — <code>python -m product.example</code>. Вместо {id} подставьте UUID из первого запроса. Общие заголовки приведены на странице 5.</p>
+<h3>1. Начать сбор и заполнить четыре слота</h3>
+<pre><em>POST /v1/cases</em>
+{"case_id":"a61497aa-65b4-4bad-bb76-b287adaee378",
+ "protocol":"loneliness-v1"}
+<em>201 Created   ETag: "1"</em>
+
+<em>PUT /v1/cases/{id}/retellings/0   If-Match: "1"</em>
+{"elapsed_min":0,"text":"В африканском племени был обычай…"}
+<em>200 OK   ETag: "2"</em></pre>
+<p class="note">Здесь первый текст сокращён. Клиент отправляет полные строки из example.json. Ещё три PUT для 40, 240 и 2880 минут последовательно дают версии 3, 4 и 5. Состояние меняется на ready.</p>
+<h3>2. Рассчитать и открыть результат</h3>
+<pre><em>POST /v1/cases/{id}/analysis   If-Match: "5"</em>
+{"profile":"rules"}
+<em>200 OK   ETag: "6"   state = review</em>
+
+<em>GET /v1/cases/{id}   →   200 OK   ETag: "6"</em>
+{"counts":[18,11,15,12],"coverage_pct":[75,45.83,62.5,50],
+ "loss_pp":22.22,"omission_pct":33.33}</pre>
+<p class="note">Показаны выбранные поля analysis.current с округлением. Полный ответ включает analysis.automatic, подсказки evidence и список переходов transitions. Нумерация деталей и сцен начинается с 1.</p>
+<h3>3. Применить правку, проверить и подтвердить</h3>
+<pre><em>PATCH /v1/cases/{id}/review   If-Match: "6"</em>
+{"edits":[{"slot":0,"kind":"detail","index":1,"value":0}]}
+<em>200 OK   ETag: "7"</em></pre>
+<p>Снятие первой отметки меняет L с 22,22 до 18,06 п. п. Повторный PATCH с <code>value: null</code> и версией 7 отменяет правку. Получаем версию 8. Значение 1 подтверждает наличие, 0 снимает отметку. Для целой сцены используется <code>kind: "scene"</code>.</p>
+<pre><em>POST /v1/cases/{id}/confirm   If-Match: "8"   →   200, ETag: "9"
+GET  /v1/cases/{id}/report                    →   200, JSON
+DELETE /v1/cases/{id}         If-Match: "9"   →   204</em></pre>
+<p class="note">Скрипт удаляет только свой пример. Обычная выгрузка оставляет запись в базе.</p>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p7">06 / 09</a></footer></article>
+<article id="p7"><header><span>Эксперимент / Производительность</span><b>07</b></header>
+<h2>Сколько ресурсов нужно для расчёта</h2>
+<p class="lead">Apple M3, 8 ядер, 24 ГиБ, macOS 26.6.2, Python 3.12.16. Один процесс Uvicorn. ONNX Runtime 1.22.1 на CPU, 2 потока внутри операции и 1 между операциями.</p>
+<div class="stats"><div><strong>20 мс</strong>медиана для правил</div><div><strong>215 мс</strong>медиана с прогретой E5</div><div><strong>1,51 ГиБ</strong>пиковая память с E5</div></div>
+<table class="num"><thead><tr><th>Показатель</th><th>Правила</th><th>Правила + E5</th></tr></thead><tbody>
+<tr><td>Старт процесса до GET /healthz, медиана</td><td>579 мс</td><td>570 мс</td></tr>
+<tr><td>Первый расчёт примера, медиана</td><td>13 мс</td><td>1 250 мс</td></tr>
+<tr><td>В том числе инициализация E5</td><td>—</td><td>1 157 мс</td></tr>
+<tr class="mark"><td>POST analysis, медиана / p95</td><td>20 / 34 мс</td><td>215 / 427 мс</td></tr>
+<tr><td>Максимальная задержка прогретого расчёта</td><td>42 мс</td><td>518 мс</td></tr>
+<tr><td>Время CPU расчётного модуля, медиана</td><td>18 мс</td><td>398 мс</td></tr>
+<tr><td>GET карточки, p95</td><td>8,1 мс</td><td>8,0 мс</td></tr>
+<tr><td>Пик RSS процесса, медиана / максимум</td><td>129 / 129 МиБ</td><td>1 212 / 1 543 МиБ</td></tr>
+<tr><td>Подтверждённый JSON, медиана</td><td>2 232 байта</td><td>2 596 байт</td></tr>
+</tbody></table>
+<h3>Как измеряли</h3>
+<p>По три новых процесса на режим. В каждом сначала один вымышленный пример, затем 22 цепочки в случайном порядке. Получили по 66 прогретых HTTP-запросов. POST включает локальную передачу и запись в SQLite. Кеш блоков очищали после каждой цепочки.</p>
+<p>Первый пример короче многих реальных текстов. CPU суммируется по потокам, RSS измерен для серверного процесса с библиотеками, без браузера.</p>
+<h3>Диск и запас на рабочем месте</h3>
+<p>E5 с токенизатором занимает 464,8 МиБ. База выросла с 44 до 304 КиБ за 22 цепочки без ручных правок. При 11,8 КиБ на цепочку оценка на 1 000 сходных случаев — 11,5 МиБ без копий и выгрузок.</p>
+<div class="call"><b>Для пилота.</b> Заложить два ядра, 3 ГиБ свободной памяти и 2 ГиБ диска под окружение, веса и базу. Это ориентир. Одновременные запросы и предельные длины нужно измерить отдельно.</div>
+<p class="note"><a href="https://github.com/Srgbhwwvb/retelling-lab/blob/main/product/benchmark.json">Все агрегаты</a> · <a href="https://github.com/Srgbhwwvb/retelling-lab/blob/main/product/benchmark.py">Сценарий замера</a> · <a href="https://onnxruntime.ai/docs/performance/tune-performance/threading.html">Потоки ONNX Runtime</a></p>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p8">07 / 09</a></footer></article>
+<article id="p8"><header><span>Эксплуатация / Доступ и отказы</span><b>08</b></header>
+<h2>Защита данных и разбор сбоев</h2>
+<p class="lead">Учебная версия рассчитана на одного оператора в доверенной учётной записи ОС. Для демонстрации предусмотрены четыре вымышленных текста.</p>
+<h3>Какие данные доступны</h3>
+<p>Сервер слушает только 127.0.0.1 и при запуске выводит случайный ключ в терминал. Ключ хранится в памяти вкладки, открывает все цепочки и перестаёт действовать при перезапуске процесса.</p>
+<p>API не запрашивает ФИО, диагноз, возраст или КНОКС. Оператор удаляет личные сведения из текста до ввода. UUID и показатели в JSON всё равно могут позволить сопоставление с человеком.</p>
+<p>Сервер проверяет Host и Origin. Журнал HTTP-доступа отключён, кеширование ответов запрещено. Ошибки валидации не содержат введённых данных.</p>
+<div class="call warn"><b>Ограничение прототипа.</b> Файл SQLite не зашифрован приложением. Персональные роли, резервирование и сроки хранения нужно согласовать и реализовать до пилота с реальными данными.</div>
+<h3>Как клиент восстанавливается после ошибки</h3>
+<table class="dense"><thead><tr><th>Код</th><th>Что произошло</th><th>Действие оператора или клиента</th></tr></thead><tbody>
+<tr><td>401 / 403</td><td>Ключ не подходит или источник запрещён</td><td>Войти с ключом текущего процесса через локальную страницу.</td></tr>
+<tr><td>404 / 409</td><td>Нет цепочки, занят UUID или неверный этап</td><td>Обновить список. Для потерянного ответа на POST проверить свой UUID через GET.</td></tr>
+<tr><td>411 / 413 / 415</td><td>Неверная передача тела</td><td>Указать длину, ограничить тело 64 КиБ, передать JSON.</td></tr>
+<tr><td>412</td><td>Версия успела измениться</td><td>Прочитать свежую карточку, сравнить правки и отправить выбранные заново.</td></tr>
+<tr><td>422</td><td>Формат, время или If-Match</td><td>Сверить слот, хронологию и поля. До 600 слов и 6 000 знаков на текст.</td></tr>
+<tr><td>429</td><td>Идёт другой расчёт</td><td>Повторить после Retry-After, проверив текущую версию.</td></tr>
+<tr><td>503</td><td>Недоступны E5 или база</td><td>Проверить диск и веса. При отказе E5 можно явно выбрать rules. Автоподмены нет.</td></tr>
+</tbody></table>
+<p class="note">DELETE удаляет строки пяти таблиц. Скачанные файлы, резервные копии и остаточные данные на носителе требуют отдельного контроля. При обрыве связи сначала проверьте состояние через GET.</p>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p9">08 / 09</a></footer></article>
+<article id="p9"><header><span>Развитие / Критерии решения</span><b>09</b></header>
+<h2>Как проверить пользу продукта</h2>
+<p class="lead">Главный вопрос пилота — сможет ли специалист быстрее подготовить проверенный отчёт при сохранении точности оценки динамики.</p>
+<h3>План сравнения с ручной работой</h3>
+<p>На новых цепочках два эксперта независимо размечают детали вслепую, третий разбирает разногласия. Другая группа сверяет сопоставимые по длине цепочки вручную и в программе. Случайно распределяем тексты и меняем порядок режимов между операторами.</p>
+<table class="dense"><thead><tr><th>Метрика пилота</th><th>Как считать</th><th>Предлагаемое условие</th></tr></thead><tbody>
+<tr><td>Время сверки</td><td>От открытия четырёх готовых текстов до подтверждения. Исключить ожидание замеров.</td><td>Снижение медианы минимум на 25%.</td></tr>
+<tr><td>Качество</td><td>MAE индекса L и F1 выбывших и новых деталей относительно согласованного ключа.</td><td>Рост MAE не более 1 п. п., падение F1 не более 0,02.</td></tr>
+<tr><td>Стабильность</td><td>p95 прогретых расчётов, доля ошибок, потерянные сохранения и конфликты версий.</td><td>p95 до 1 с, ни одной тихой перезаписи.</td></tr>
+</tbody></table>
+<p class="note">Это предложенные ориентиры. Пользовательское время пока не измерялось. Перед пилотом согласовать допустимые ошибки и объём выборки. Оценивать интервалы с учётом повторных измерений по участникам и операторам.</p>
+<h3>Что изменить для нескольких специалистов</h3>
+<p><b>Доступ.</b> Разместить сервис в защищённом контуре организации за HTTPS и единым входом. Развести права оператора, эксперта и исследователя. Проверять доступ к каждой цепочке. Таблицу сопоставления личности с UUID держать отдельно.</p>
+<p><b>Хранение.</b> При совместной записи перейти на PostgreSQL. Ограничить срок хранения, шифровать диски и резервные копии, проверять восстановление и удаление. Сохранять автора правки и версию протокола. Вместе с ответственным за данные утвердить правила доступа и выгрузки до загрузки реальных текстов.</p>
+<p><b>Вычисления.</b> Если при целевой нагрузке очередь растёт, вынести E5 в отдельный процесс. Возвращать 202 и идентификатор задания, опрашивать его статус. Передавать в очередь только UUID и версию. Устаревший результат не публиковать. В текущем API расчёт синхронный.</p>
+<div class="call"><b>Если целью станет прогноз диагноза.</b> Заранее определить клиническое решение, эталон и группу сравнения. Собрать независимые данные и оценить чувствительность, специфичность, калибровку и последствия ошибок на внешней выборке. Для описания такого исследования использовать <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11019967/">TRIPOD+AI</a>.</div>
+<footer><a href="#p1">К оглавлению</a><span>Пересказы за 48 часов</span><a href="#p1">09 / 09</a></footer></article>
+</body></html>

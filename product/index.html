@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пересказы · рабочее место</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script>
+</head><body>
+<header><div class="top wrap"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#bef0d9"/><path stroke="#124843" stroke-width="2.8" stroke-linecap="round" d="M7 16h0M13 10v12M19 6v20M25 13v6"/></svg> Пересказы</div><div class="topRight"><span class="dot"></span> Локальная сессия <button id="leave" hidden>Выйти</button></div></div></header>
+<main class="wrap">
+<p id="message" role="status" hidden></p>
+<section class="panel login" id="login"><div class="kicker">Рабочее место специалиста</div><h1>Сверка пересказов</h1>
+<p>Рассказ «Об одиночестве» · 4 пересказа · 48 часов</p>
+<label for="token">Ключ текущего запуска</label><input id="token" autocomplete="off" type="password" placeholder="Из окна терминала" spellcheck="false">
+<button class="primary" id="enter">Открыть рабочее место</button>
+<p class="muted">Ключ действует до остановки сервера. Для знакомства с программой выберите учебный пример после входа.</p></section>
+<div id="workspace" hidden>
+<nav><div class="row"><label for="cases">Цепочка</label><select id="cases"></select><button id="reload" title="Получить последнюю версию">Обновить</button></div><div class="row"><button id="demo">Учебный пример</button><button class="primary" id="create">+ Новая цепочка</button></div></nav>
+<section id="empty" class="panel"><div class="kicker">Начало работы</div><h1>Четыре пересказа одного рассказа</h1><p>Создайте цепочку, чтобы сохранить первый текст. Остальные можно добавить позже. Для знакомства с программой загрузите вымышленный пример.</p></section>
+<div id="case" hidden>
+<div class="between"><div><div class="kicker" id="meta"></div><h1>Об одиночестве</h1></div><div class="row"><span id="state"></span><button id="remove" class="danger">Удалить</button></div></div>
+<div class="summary" id="summary"></div>
+<div class="columns"><section class="panel"><h2>Тексты по времени</h2><div id="times" class="row tabs"></div>
+<div id="editor"><label for="elapsed">Фактически прошло минут от старта</label><input id="elapsed" type="number" min="0" max="10080">
+<label for="text">Транскрипция без имён и контактов</label><textarea id="text" spellcheck="false" maxlength="6000" placeholder="Введите дословный пересказ"></textarea>
+<div class="between"><span id="words" class="muted"></span><button class="primary" id="save">Сохранить текст</button></div></div>
+<div id="reading" hidden><div class="muted" id="timeNote"></div><p id="prose"></p><div id="evidence"></div><div id="extra" class="muted"></div></div>
+<div id="launch"><h2>Расчёт</h2><p id="guide"></p><div class="row"><select id="profile" aria-label="Режим анализа"><option value="rules">Правила</option><option value="e5">Правила + связность E5</option></select><button class="primary" id="analyze">Рассчитать</button></div></div>
+<div id="actions" hidden><h2>Результат сверки</h2><p id="instruction"></p><button id="confirm" class="primary">Подтвердить результат</button><button class="primary" id="export" hidden>Скачать JSON без текстов</button></div>
+<details><summary>История изменений</summary><div id="history"></div></details>
+</section>
+<section class="panel matrix"><div class="between"><h2>Детали и сцены</h2><label id="filterLabel"><input id="filter" type="checkbox"> Только изменения</label></div>
+<div id="matrix"></div><div id="about"></div></section></div>
+</div></div>
+<footer>Учебный прототип. Результат описывает содержание рассказа. Система не устанавливает диагноз. Тексты хранятся на этом компьютере до удаления цепочки.</footer>
+</main></body></html>

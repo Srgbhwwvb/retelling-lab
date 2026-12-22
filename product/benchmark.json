@@ -1,0 +1,135 @@
+{
+  "dataset": "course",
+  "cases": 22,
+  "words": 8030,
+  "repeats": 3,
+  "platform": "Darwin",
+  "release": "26.6.2",
+  "arch": "arm64",
+  "python": "3.12.16",
+  "cores": 8,
+  "packages": {
+    "fastapi": "0.168.4",
+    "uvicorn": "0.58.0",
+    "pydantic": "2.14.4",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "onnxruntime": "1.22.1",
+    "tokenizers": "0.21.4"
+  },
+  "metrics": {
+    "rules": {
+      "startup": {
+        "n": 3,
+        "median": 579.478,
+        "max": 795.889
+      },
+      "cold": {
+        "n": 3,
+        "median": 13.445,
+        "max": 14.605
+      },
+      "peak": {
+        "n": 3,
+        "median": 128.859,
+        "max": 129.062
+      },
+      "cpu": {
+        "n": 66,
+        "median": 17.879,
+        "max": 39.383,
+        "p95": 31.474
+      },
+      "analysis": {
+        "n": 66,
+        "median": 20.063,
+        "max": 41.863,
+        "p95": 33.934
+      },
+      "card": {
+        "n": 66,
+        "median": 4.966,
+        "max": 11.113,
+        "p95": 8.144
+      },
+      "report": {
+        "n": 66,
+        "median": 2232.0,
+        "max": 2308.0,
+        "p95": 2298.0
+      },
+      "empty": {
+        "n": 3,
+        "median": 45056.0,
+        "max": 45056.0
+      },
+      "final": {
+        "n": 3,
+        "median": 311296.0,
+        "max": 311296.0
+      },
+      "growth_per_case_bytes": 12101.8
+    },
+    "e5": {
+      "startup": {
+        "n": 3,
+        "median": 570.459,
+        "max": 652.872
+      },
+      "cold": {
+        "n": 3,
+        "median": 1250.416,
+        "max": 1325.015
+      },
+      "peak": {
+        "n": 3,
+        "median": 1211.906,
+        "max": 1542.531
+      },
+      "load": {
+        "n": 3,
+        "median": 1156.971,
+        "max": 1237.541
+      },
+      "cpu": {
+        "n": 66,
+        "median": 397.783,
+        "max": 819.004,
+        "p95": 756.223
+      },
+      "analysis": {
+        "n": 66,
+        "median": 214.502,
+        "max": 517.747,
+        "p95": 427.469
+      },
+      "card": {
+        "n": 66,
+        "median": 5.185,
+        "max": 9.213,
+        "p95": 7.976
+      },
+      "report": {
+        "n": 66,
+        "median": 2596.0,
+        "max": 2672.0,
+        "p95": 2662.0
+      },
+      "empty": {
+        "n": 3,
+        "median": 45056.0,
+        "max": 45056.0
+      },
+      "final": {
+        "n": 3,
+        "median": 311296.0,
+        "max": 311296.0
+      },
+      "growth_per_case_bytes": 12101.8
+    }
+  },
+  "files_bytes": {
+    "model.onnx": 470268510,
+    "tokenizer.json": 17082730
+  }
+}
