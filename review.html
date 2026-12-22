@@ -20,11 +20,28 @@ tr.scene th{font-size:12px;color:#11675c;background:#eef5f1;padding:5px}tr.chang
 .verify{padding:10px 0;border-top:1px solid #dfe5df}.verify label{display:flex;align-items:center;justify-content:space-between;gap:6px}.verify select{font-size:14px;max-width:65%}.verify small{display:block;color:#9b451f;line-height:1.4;margin-top:3px}
 #sceneReview{margin:12px 0}#clockLoss{font-size:14px;color:#355862}#relationSummary{color:#934318;font-weight:600}
 @media(min-width:841px){aside{max-height:calc(100vh - 22px);overflow-y:auto}}@media(max-width:840px){.grid aside{order:-1}}
+#discourse{margin:18px 0;padding:16px 18px;background:white;border-radius:12px;border:1px solid #dfe5df}
+#discourse summary{cursor:pointer;font-size:18px;font-weight:bold;color:#125b54}
+#discourse .columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+#discourse th,#discourse td{font-variant-numeric:tabular-nums;padding:7px 5px;text-align:right;font-size:14px}
+#discourse tr.current{background:#e5f3ed}#discourse tr>*:first-child{text-align:left}
+#discourse button{font-size:14px;padding:4px 8px}#trail{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#fragment{font:17px/1.4 Georgia;margin:12px 0;overflow-wrap:anywhere}
+#weights{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+#weights div{display:flex;justify-content:space-between;font-size:13px;border-bottom:3px solid #ebefec;padding-bottom:3px;position:relative}
+#weights i{background:#168074;height:3px;position:absolute;bottom:-3px;left:0}
+@media(max-width:840px){#discourse .columns{grid-template-columns:1fr;gap:8px}#discourse{padding:10px}#discourse th,#discourse td{font-size:12px;padding:6px 2px}}
 </style>
 <main><header><div><div class="eyebrow">ПЕРЕСКАЗЫ  /  ЛОКАЛЬНАЯ СВЕРКА</div><h1>@@TITLE@@</h1></div><select id="who" aria-label="Цепочка"></select></header>
 <p>Сверьте отмеченные полосой детали во всех четырёх текстах. Затем проверьте первый пересказ. Нажатие на ячейку меняет отметку и пересчитывает результат.</p>
 <div class="summary" id="stats"></div>
 <p id="retention"></p><p id="clockLoss"></p><p id="relationSummary"></p><p class="muted">L сравнивает объём пересказов. D показывает среднюю долю деталей первого пересказа, пропущенных в последующих. Пропуски могут компенсироваться новыми деталями.</p>
+<details id="discourse" hidden open><summary>Связность пересказа и ход сюжета</summary>
+<div class="columns"><div><table id="coherenceTable"></table>
+<p class="muted">Тема — близость фрагментов к сценам. Связь — насколько соседи ближе по смыслу, чем при случайном порядке. Порядок — перевес движения вперёд по сюжету над движением назад. Для связи и порядка ноль соответствует случайной перестановке в среднем.</p></div>
+<div><b id="blockTitle"></b><div id="trail"></div><p id="fragment"></p><div id="weights"></div>
+<p class="muted">Выберите фрагмент, чтобы увидеть веса шести сцен. Они отражают сходство текста с описаниями сцен. О внимании человека по ним судить нельзя.</p></div></div>
+<small>Оценки E5 относятся к исходному тексту. Изменение отметок деталей и сцен на них не влияет. Для текстов короче 24 слов оценки нет.</small></details>
 <div class="grid"><section><div class="row"><h2>Детали оригинала</h2><label><input id="filter" type="checkbox"> Только изменения</label></div>
 <table id="matrix"></table><p class="muted">«+» означает, что деталь найдена. Рамка выделяет вашу правку. Полоса и фильтр опираются на исходную оценку программы.</p>
 <div class="row"><button id="reset">Сбросить правки цепочки</button><button id="export" class="active">Сохранить JSON</button></div></section>
@@ -45,13 +62,34 @@ function score(b,person=idx){
  const stable=count[0]?100*b[0].filter((v,j)=>v&&b.every(row=>row[j])).length/count[0]:null;
  const reviewed=scenes.map((row,i)=>row.map((v,j)=>overrides[person][i][j]??v));
  const area_loss=cov[0]-(cov[0]+6*cov[1]+71*cov[2]+66*cov[3])/144;
- return {bits:b,count,coverage:cov,omission,stable,area_loss,omitted_by_time:count[0]?missed:null,loss:(3*count[0]-count[1]-count[2]-count[3])*100/72,scenes:reviewed,scenes_from_bits:scenes,scene_overrides:overrides[person]}
+ return {bits:b,count,coverage:cov,discourse:data.records[person].observations.map(o=>o.discourse??null),omission,stable,area_loss,omitted_by_time:count[0]?missed:null,loss:(3*count[0]-count[1]-count[2]-count[3])*100/72,scenes:reviewed,scenes_from_bits:scenes,scene_overrides:overrides[person]}
 }
+function showDiscourse(r,block=0){
+ const d=r.observations.map(o=>o.discourse);
+ el('discourse').hidden=d.every(v=>v===undefined);
+ if(el('discourse').hidden)return;
+ const number=x=>x.toFixed(4).replace('.',',').replace('-','−');
+ el('coherenceTable').innerHTML='<tr><th>Текст</th><th>Тема</th><th>Связь</th><th>Порядок</th></tr>'+d.map((v,i)=>
+ '<tr class="'+(i===t?'current':'')+'"><td><button data-time="'+i+'" aria-pressed="'+(i===t)+'">'+data.times[i]+'</button></td>'+
+ ['topic','local','progression'].map(k=>'<td>'+(v?number(v[k]):'—')+'</td>').join('')+'</tr>').join('');
+ const v=d[t];
+ el('blockTitle').textContent=data.times[t]+(v?' · фрагменты по ходу рассказа':' · менее 24 слов');
+ el('trail').innerHTML='';el('fragment').textContent='';el('weights').innerHTML='';
+ if(!v)return;
+ el('trail').innerHTML=v.closest.map((j,i)=>'<button data-block="'+i+'" aria-pressed="'+(i===block)+'" class="'+(i===block?'active':'')+'">'+(i+1)+' · '+data.scenes[j]+'</button>').join('');
+ const source=r.texts[t],tokens=Array.from(source.matchAll(/[а-яёa-z0-9]+/gi)),start=v.sizes.slice(0,block).reduce((a,b)=>a+b,0);
+ const end=start+v.sizes[block];
+ el('fragment').textContent=(start?'… ':'')+source.slice(start?tokens[start].index:0,tokens[end]?.index??source.length).trim()+(end<tokens.length?' …':'');
+ el('weights').innerHTML=v.weights[block].map((w,j)=>'<div>'+data.scenes[j]+'<b>'+fmt(100*w)+' %</b><i style="width:'+(100*w)+'%"></i></div>').join('');
+}
+el('coherenceTable').onclick=e=>{if(e.target.dataset.time!==undefined){t=+e.target.dataset.time;h=-1;draw()}};
+el('trail').onclick=e=>{if(e.target.dataset.block!==undefined)showDiscourse(data.records[idx],+e.target.dataset.block)};
 function draw(){
  const r=data.records[idx],b=all[idx],s=score(b);
  el('stats').innerHTML=data.times.map((a,i)=>'<div><small>'+a+' / '+s.scenes[i].reduce((x,y)=>x+y,0)+' из 6 сцен</small><b>'+s.count[i]+' из 24</b>'+fmt(s.coverage[i])+' %</div>').join('')+'<div><small>Потеря L, п. п.</small><b>'+fmt(s.loss)+'</b>До сверки '+fmt(score(r.bits).loss)+'</div>';
  el('retention').textContent=s.omission===null?'D и устойчивость не определены. В первом пересказе нет отмеченных деталей.':'Пропуски D — '+fmt(s.omission)+' %   ·   Сохранились во всех попытках — '+fmt(s.stable)+' % стартовых деталей';
  el('clockLoss').textContent='Средняя потеря с учётом времени — '+fmt(s.area_loss)+' п. п. Между замерами предполагается равномерное изменение. На отрезок 4–48 ч приходится 92% времени.';
+ showDiscourse(r);
  const o=r.observations[t];
  const warnings=(i,j)=>s.scenes_from_bits[i][j]?(r.observations[i].conflicts[j]?'Проверьте героя, отрицание и время действия.':!r.observations[i].local_scenes[j]?'В окне из 40 слов полная сцена не найдена. Проверьте связь фрагментов.':''):'';
  const unresolved=data.times.map((time,i)=>data.scenes.some((_,j)=>warnings(i,j)&&overrides[idx][i][j]===null)?time:null).filter(Boolean);

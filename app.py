@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from coherence import Discourse
 from corpus import TIMES, read
 from evaluate_change import gap
 from features import NAMES, SCENES, dynamics, words
@@ -90,6 +91,11 @@ def main():
         action="store_true",
         help="Использовать правила первого этапа для 24 деталей",
     )
+    parser.add_argument(
+        "--coherence",
+        action="store_true",
+        help="Рассчитать связность локальной моделью E5 (см. prepare.sh)",
+    )
     args = parser.parse_args()
     base = Path("private")
     base.mkdir(mode=0o700, exist_ok=True)
@@ -108,6 +114,28 @@ def main():
         tag += "_v1"
         title += " · этап I"
     values = [process(seq, args.legacy) for seq in texts]
+    if args.coherence:
+        folder = HERE / ".models"
+        if not all((folder / f).is_file() for f in ("model.onnx", "tokenizer.json")):
+            parser.error(
+                "Нужны локальные веса E5. Выполните sh prepare.sh из корня проекта."
+            )
+        model = Discourse(folder)
+        for seq, result in zip(texts, values):
+            for text, observation in zip(seq, result["observations"]):
+                observation["discourse"] = model.analyze(text)
+    elif args.demo:
+        # Keep the downloadable example usable offline with only core dependencies.
+        from hashlib import sha256
+
+        fixture = json.loads(
+            (HERE / "results/demo_discourse.json").read_text(encoding="utf8")
+        )
+        if fixture["example_sha256"] == sha256(source.read_bytes()).hexdigest():
+            for obs, score in zip(
+                values[0]["observations"], fixture["scores"], strict=True
+            ):
+                obs["discourse"] = score
     records = [
         dict(
             texts=seq,
