@@ -8,7 +8,7 @@ from pypdf.generic import Fit, NameObject, TextStringObject, ArrayObject
 root = Path(__file__).resolve().parents[1]
 nav = json.loads((root / "private" / "nav.json").read_text())
 reader = PdfReader(root / "private/printed.pdf")
-assert len(reader.pages) == len(nav) == 17
+assert len(reader.pages) == len(nav)
 out = PdfWriter(clone_from=reader)
 out.add_metadata(
     {
@@ -33,10 +33,10 @@ for file in [root / "report/code.zip", root / "demo.html"]:
 with (root / "report/report.pdf").open("wb") as stream:
     out.write(stream)
 r = PdfReader(root / "report/report.pdf")
-assert len(r.outline) == 17 and len(r.attachments) == 2
+assert len(r.outline) == len(nav) and len(r.attachments) == 2
 for f in [root / "report/code.zip", root / "demo.html"]:
     assert r.attachments[f.name][0] == f.read_bytes()
-assert [r.get_destination_page_number(d) for d in r.outline] == list(range(17))
+assert [r.get_destination_page_number(d) for d in r.outline] == list(range(len(nav)))
 pages = {p.indirect_reference.idnum: i for i, p in enumerate(r.pages)}
 targets = []
 urls = []
@@ -49,12 +49,12 @@ for i, p in enumerate(r.pages):
                 targets.append(target)
         if "/A" in a and "/URI" in a["/A"]:
             urls.append(a["/A"]["/URI"])
-assert set(range(1, 17)).issubset(targets)
+assert set(range(1, len(nav))).issubset(targets)
 assert all(u.startswith("https://") for u in urls)
 print(
     "Verified",
     len(r.pages),
     "pages,",
     len(set(urls)),
-    "unique URLs, 16 contents entries, 17 bookmarks, 2 attachments.",
+    f"unique URLs, {len(nav) - 1} contents entries, {len(nav)} bookmarks, 2 attachments.",
 )

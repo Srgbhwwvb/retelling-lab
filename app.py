@@ -8,23 +8,45 @@ from pathlib import Path
 import numpy as np
 
 from corpus import TIMES, read
+from evaluate_change import gap
 from features import NAMES, SCENES, dynamics, words
-from rules import detect
+from language import TITLES, events, speech
+from refined import detect
+from rules import detect as legacy_detect
 
 HERE = Path(__file__).resolve().parent
 
 
-def process(chain):
+def process(chain, legacy=False):
     if (
         not isinstance(chain, list)
         or len(chain) != 4
         or not all(isinstance(t, str) and words(t) for t in chain)
     ):
         raise ValueError("Нужны четыре непустых текста в хронологическом порядке")
-    bits = np.array([detect(t) for t in chain])
+    detector = legacy_detect if legacy else detect
+    bits = np.array([detector(t) for t in chain])
+    drop, stable, missed = gap(bits)
+    annotations = []
+    for text, count in zip(chain, bits.sum(1)):
+        flags = events(text)
+        metrics = speech(text)
+        annotations.append(
+            dict(
+                substitutions=[k for k, on in zip(TITLES[:7], flags[:7]) if on],
+                additions=[k for k, on in zip(TITLES[7:], flags[7:]) if on],
+                density=float(count * 100 / metrics["length"]),
+                **metrics,
+            )
+        )
     d = dynamics(bits)
     return dict(
         bits=bits,
+        version=1 if legacy else 2,
+        omission=float(drop) if np.isfinite(drop) else None,
+        stable=float(stable) if np.isfinite(stable) else None,
+        omitted_by_time=missed if np.isfinite(drop) else None,
+        observations=annotations,
         counts=bits.sum(1),
         **d,
         review=[NAMES[i] for i in np.flatnonzero(bits.max(0) != bits.min(0))],
@@ -57,6 +79,11 @@ def main():
     group.add_argument("--docx", type=Path)
     group.add_argument("--json", type=Path, help="Массив из четырёх пересказов")
     group.add_argument("--demo", action="store_true")
+    parser.add_argument(
+        "--legacy",
+        action="store_true",
+        help="Использовать правила первого этапа для 24 деталей",
+    )
     args = parser.parse_args()
     base = Path("private")
     base.mkdir(mode=0o700, exist_ok=True)
@@ -70,9 +97,18 @@ def main():
         texts = [json.loads(source.read_text(encoding="utf8"))]
         title = "Учебный пример" if args.demo else "Четыре пересказа"
         tag = "example" if args.demo else "chain"
-    values = [process(seq) for seq in texts]
+    detector = legacy_detect if args.legacy else detect
+    if args.legacy:
+        tag += "_v1"
+        title += " · этап I"
+    values = [process(seq, args.legacy) for seq in texts]
     records = [
-        dict(texts=seq, bits=v["bits"], evidence=[detect(t, True) for t in seq])
+        dict(
+            texts=seq,
+            bits=v["bits"],
+            evidence=[detector(t, True) for t in seq],
+            observations=v["observations"],
+        )
         for seq, v in zip(texts, values)
     ]
 
@@ -92,7 +128,13 @@ def main():
     save(f"{tag}.json", values)
     html = base / f"{tag}.html"
     html.write_text(review_page(records, title), encoding="utf8")
-    if args.docx:
+    if args.docx and not args.legacy:
+        print(
+            "Средняя потеря L, п. п.",
+            round(float(np.mean([v["loss"] for v in values])), 2),
+        )
+        print("Групповой анализ доступен через extended.py")
+    elif args.docx:
         from study import analysis
 
         result = analysis(np.array([v["bits"] for v in values]), clinic)
